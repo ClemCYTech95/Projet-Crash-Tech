@@ -143,7 +143,6 @@ int yearData(char* nomFichier, int annee) {
 
     char ligne[256];
 
-    int retour;
     long nombre_accidents_max=0;
     long numero_ligne = 2;
     int annee_lue;
@@ -153,14 +152,8 @@ int yearData(char* nomFichier, int annee) {
     int annee_precedente = 0;
     int severite;
 
-    while ((retour=fscanf(fichier, "%d;%ld;%d", &annee_lue, &numero_accident, &severite)) == 3) {
+    while (fscanf(fichier, "%d;%ld;%d", &annee_lue, &numero_accident, &severite) == 3) {
         
-
-        if (retour == -1) {
-        printf("Erreur lecture fichier.\n");
-        return 1;    
-        }
-
         if (annee_lue < PREMIERE_ANNEE || annee_lue >= PREMIERE_ANNEE + NB_ANNEES) {
             printf("Ligne %ld ignoree : annee incorrecte.\n", numero_ligne);
             nombre_lignes_ko++;
