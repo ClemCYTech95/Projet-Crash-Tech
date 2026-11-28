@@ -115,12 +115,12 @@ int yearData(char* nomFichier, int annee) {
         return 1;
     }
 
-    if (nombre_lignes_ko != 0) printf("\nNombre de lignes incorrectes = %d ?\n\n", nombre_lignes_ko);
+    if (nombre_lignes_ko != 0) printf("\nControle : Nombre de lignes incorrectes = %d ?\n\n", nombre_lignes_ko);
 
     for (int i = 0; i < NB_ANNEES; ++i) nombre_accidents_max+=tableau[i].accidents;
 
-    printf("Nombre d'accidents max : %d   /   ", NB_ACCIDENTS_MAX);
-    printf("Nombre total d'accidents comptes : %d\n\n", nombre_accidents_max);
+    printf("Controle : Nombre d'accidents max : %d / ", NB_ACCIDENTS_MAX);
+    printf("Nombre total d'accidents comptes : %d\n", nombre_accidents_max);
 
     if (fclose(fichier) == -1) {
     printf("Erreur lors de la fermeture du fichier.\n");
@@ -131,8 +131,11 @@ int yearData(char* nomFichier, int annee) {
 }
 
 void affichage(Annee tableau[], int annee) {
+
+    int pire = 0; /* Année avec le plus d'accidents */
+    int meilleure = NB_ACCIDENTS_ANNEE; /* Année avec le moins d'accidents */
    
-    printf("\n\n");
+    printf("\n");
     printf("Ci-dessous, les statistiques de l'annee %d :\n\n", annee);
     printf("+-----------------------------------------------------------------------------------+\n");
     printf("| %-6s | %-13s | %-10s | %-7s | %-15s | %-15s |\n",
@@ -151,6 +154,28 @@ void affichage(Annee tableau[], int annee) {
         }
     }
     printf("+-----------------------------------------------------------------------------------+\n\n");
+
+    /* BONUS */
+
+    int j, k;
+    for (int i = 0; i < NB_ANNEES; ++i) {
+
+        if (tableau[i].accidents > pire) {
+            pire = tableau[i].accidents;
+            j=i;
+        }
+
+        if (tableau[i].accidents < meilleure) {
+            meilleure = tableau[i].accidents;
+            k=i;
+        }
+    }
+
+    printf("BONUS\n");
+    printf("-----\n\n");
+    printf("%d meilleure annee [%d accidents]\n\n", tableau[k].annee, meilleure);
+    printf("%d pire annee [%d accidents]\n", tableau[j].annee, pire);
+
 
  /*   printf("+-----------------------------------------------------------------------------------+\n");
     printf("| %-6s | %-13s | %-10s | %-7s | %-15s | %-15s |\n",
@@ -183,7 +208,7 @@ int menu(char* nomFichier) {
         printf("Pour terminer, tapez Exit. A vous : ");
         scanf("%s",reponse); 
         if (strcmp(reponse,"Exit") == 0) break; 
-        annee = (int) strtol(reponse, &fin, 10);
+        annee = (int) strtol(reponse, &fin, 10); /* Conversion en entier */
         if (*fin != '\0') {
             printf("Saisie invalide.\n");
             retour = 1;
