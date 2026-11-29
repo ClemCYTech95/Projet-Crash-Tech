@@ -1,122 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-
-//Faire fonction filtre
-//Faire fonction repartition age
-//Faire un .h
-//Faire une fonction lecture des données du fichier au lieu de le faire dans le main?
-//Manque des cas particulier dans certaines fonctions?
-
-typedef struct Age{
-    int age;
-    int nbr_type1;// 1 = conducteur
-    int nbr_type2;// 2 = passager
-    int nbr_type3;// 3 = pieton
-    int nbr_gender1;// 1 = homme
-    int nbr_gender2;// 2 = femme
-}Age;
-
-typedef struct Chainon{
-    Age e;
-    struct Chainon *suivant;
-}Chainon;
-
-typedef struct {
-    int annee;
-    int type;
-    int gender;
-    int collision;
-} Tri;
-
-int comparaison(const void* pa, const void* pb)
-{
-    const Tri* p1 = pa;
-    const Tri* p2 = pb;
-
-    /* On compare d'abord par année */
-    if (p1->annee < p2->annee)
-        return -1;
-    if (p1->annee > p2->annee)
-        return 1;
-
-    /* puis par numéro d'accident lorsque les années sont identiques */
-    if (p1->collision < p2->collision)
-        return -1;
-    if (p1->collision > p2->collision)
-        return 1;
-
-    return 0;
-}
-
-int tricsv(char* nomFichier) {
-
-    FILE* fichier = fopen(nomFichier, "r");
-
-    if (fichier == NULL) {
-        printf("Fichier incorrect.\n");
-        return 1;
-    }
-    
-    char ligne[256];
-
-    /* On saute la première ligne */
-    if (fgets(ligne, 255, fichier) == NULL) {
-        printf("Fichier vide.\n");
-        fclose(fichier);
-        return 1;
-    }
-
-    Tri *tab = NULL;
-    long nb = 0; /* Nombre de cases = Nombre de lignes du fichiers */
-
-    Tri tmp;
-    int a, b, c, d, e, f;
-
-    /* Récupération des 3 colonnes utiles dans un tableau */
-
-    while (fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &tmp.annee, &a,
-                  &b, &c, &tmp.type, &d, &tmp.gender, &e, &f) == 9)
-    {
-        Tri *nouveau = realloc(tab, (nb + 1) * sizeof(Tri));
-
-        if (nouveau == NULL)
-        {
-            free(tab);
-            fclose(fichier);
-            return 1;
-        }
-
-        tab = nouveau;
-        tab[nb] = tmp;
-        nb++;
-    }
-
-    fclose(fichier);
-
-    /* On tri le tableau obtenu */
-
-    qsort(tab, nb, sizeof(Tri), comparaison);
-
-    /* Nouveau fichier trié */
-
-    FILE *sortie = fopen("cy_crash_tech_small_shuffled.csv", "w");
-
-    if (sortie == NULL) {
-        free(tab);
-        return 1;
-    }
-
-
-    if (fclose(fichier) == -1) {
-        printf("Erreur lors de la fermeture du fichier.\n");
-    }
-
-    free(tab);
-
-    printf("%ld lignes triees.\n", nb);
-
-    return 0;
-}
+#include "Age_Data.h"
 
 void ajoutStat(Chainon *p, int type, int genre){//Sert à ajouter les stats plutot que de mettre dans insertion
     if ( type == 1 ){
@@ -211,9 +93,7 @@ float statType(Chainon *p, int type){//Permet de calculer les pourcentages des t
     } else {
         return (((float)p->e.nbr_type3) / total ) * 100;
     }
-    //message d'erreur si le type est au dessus de 4?      
 }
-
 
 float statGender(Chainon *p, int genre){//Permet de calculer les pourcentages des genres
     int total = p->e.nbr_gender1 + p->e.nbr_gender2; 
@@ -226,7 +106,6 @@ float statGender(Chainon *p, int genre){//Permet de calculer les pourcentages de
     } else {
         return (((float)p->e.nbr_gender2) / total ) * 100;
     }
-    //message d'erreur pour les cas particuliers?
 }
 
 void affichage(Chainon *p) {
@@ -245,43 +124,138 @@ void affichage(Chainon *p) {
             statType(actuel, 3),
             statGender(actuel, 1),
             statGender(actuel, 2));
-        
+            
         actuel = actuel->suivant;
     }
 
-    printf("|-----|------------|----------|--------|--------|--------|\n");
+    printf("|-----|------------|----------|--------|--------|--------|\n"); 
 }
 
-int main(){ //int argc, char ** argv 
-    FILE *fichier = fopen("cy_crash_tech_big_sorted.csv", "r");//lecture du fichier pour récuperer les infos
+void affichage2(Chainon *p, int reponse_genre, int reponse_type){
+    Chainon *actuel = p;
 
-    if (fichier == NULL) {
-        printf("Erreur d'ouverture");
-        return 1;
+    if ( reponse_type == 1 ){
+        printf("POURCENTAGE DE CONDUCTEUR PAR AGE\n");
+    } else if ( reponse_type == 2){
+        printf("POURCENTAGE DE PASSAGER PAR AGE\n");
+    } else {
+        printf("POURCENTAGE DE PIETON PAR AGE\n");
+    }
+    printf("|-----|-------------|\n");
+    if ( reponse_genre == 1 ){
+        printf("| AGE |    HOMME    |\n");
+    } else {
+        printf("| AGE |    FEMME    |\n");
+    }
+    printf("|-----|-------------|\n");
+
+    while (actuel != NULL) {
+        printf("| %3d |   %7.2f%%  |\n", //%3d pour 3 caractères et %6.2f pour 6 caractères 2 décimaux
+            actuel->e.age,
+            statGender(actuel, reponse_genre));
+            
+        actuel = actuel->suivant;
+    }
+
+    printf("|-----|-------------|\n"); 
+}
+
+void ouvrirFichier(FILE *f, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type){
+    if (f == NULL) {
+        printf("Erreur d'ouverture\n");
     }
     
-    int year;
-    int gender;
-    int type;
-    int birth_year;
+    int year, gender, type, birth_year;
     int a,b,c,d,e;
 
-    Chainon *p = NULL;//initialise le pointeur de la liste chainée
+    Chainon *p = NULL;
     char tmp[1000];// char pour sauter première ligne
-    fgets(tmp, 999, fichier);//saute la première ligne
+    fgets(tmp, 999, f);//saute la première ligne
 
-    while(fscanf(fichier,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &a, &b, &c, &type, &d, &gender, &birth_year, &e) == 9){       
+    while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &a, &b, &c, &type, &d, &gender, &birth_year, &e) == 9){       
         //printf("\n%d", calculAge(birth_year));
         int age = calculAge(year, birth_year);
 
         if ( birth_year > 1900 && age >= 0 && age <= 150
-            && type >= 1 && type <= 3 && (gender == 1 || gender == 2)) {
+            && (type > t1 && type < t2) && (gender == g1 || gender == g2)) {
             //pour ignorer les valeurs incohérentes.
+
             p = insertion(p, age, type, gender);
         }
     }
+    if ( reponse_pyramide == 1){
+        affichage(p);
+    } else {
+        affichage2(p, reponse_genre, reponse_type); 
+    }
+}
 
-    affichage(p);
+void viderBuffer(){//si la réponse est un char
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+void menu(FILE *f){
+    int reponse_pyramide = 0, reponse_genre = 0, reponse_type = 0;//initialisation des variables
+    
+    printf("Voullez vous afficher la pyramide des ages ( oui = 1 / non = 2): ");
+    scanf("%d", &reponse_pyramide);
+    while ( reponse_pyramide != 1 && reponse_pyramide != 2 ){
+        viderBuffer();
+        printf("Veuillez entrer un nombre valide ( oui = 1 / non = 2): ");
+        scanf("%d", &reponse_pyramide);
+    }
+
+    if ( reponse_pyramide == 1 ){
+        ouvrirFichier(f, 0, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        reponse_pyramide = 2;
+        rewind(f);//très important, remet le curseur au début du fichier cvs sinon le deuxième affichage sera vide
+    }
+    
+    printf("Quel genre (homme = 1/ femme = 2) : ");
+    scanf("%d", &reponse_genre); 
+    while ( reponse_genre != 1 && reponse_genre != 2 ){
+        viderBuffer();
+        printf("Veuillez entrer un nombre valide (homme = 1/ femme = 2): ");
+        scanf("%d", &reponse_genre);
+    }
+
+    printf("Quel type (conducteur = 1 / passager = 2 / pieton = 3) : ");
+    scanf("%d", &reponse_type);
+    while ( reponse_type != 1 && reponse_type != 2 && reponse_type != 3 ){
+        viderBuffer();
+        printf("Veuillez entrer un nombre valide (conducteur = 1 / passager = 2 / pieton = 3): ");
+        scanf("%d", &reponse_type);
+    }
+    
+    if ( reponse_genre == 1 ){
+        if ( reponse_type == 1 ){
+            ouvrirFichier(f, 0, 2, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        } else if ( reponse_type == 2){
+            ouvrirFichier(f, 1, 3, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        } else {
+            ouvrirFichier(f, 2, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        }
+    } else {
+        if ( reponse_type == 1 ){
+            ouvrirFichier(f, 0, 2, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        } else if ( reponse_type == 2){
+            ouvrirFichier(f, 1, 3, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        } else {
+            ouvrirFichier(f, 2, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        }
+    }
+}
+
+int main(){ //int argc, char ** argv 
+    //FILE *fichier = fopen("cy_crash_tech_small_shuffled.csv", "r");//lecture du fichier
+    //FILE *fichier = fopen("cy_crash_tech_small_sorted.csv", "r");    
+    //FILE *fichier = fopen("cy_crash_tech_big_sorted.csv", "r");
+    //FILE *fichier = fopen("cy_crash_tech_big_shuffled.csv", "r");
+    //FILE *fichier = fopen("cy_crash_tech_small2_shuffled.csv", "r");
+    FILE *fichier = fopen("cy_crash_tech_small2_sorted.csv", "r");
+
+    menu(fichier);
 
     fclose(fichier);
     
