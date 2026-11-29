@@ -28,3 +28,5 @@ typedef struct Accident{
     struct Accident *gauche;
     struct Accident *droite;
 }Accident;
+
+Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite);
