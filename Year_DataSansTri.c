@@ -1,34 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-/* Faire un fichier .h */
-
-#define PREMIERE_ANNEE 2005
-#define NB_ANNEES 20
-#define NB_ACCIDENTS_MAX 1286097
-#define NB_ACCIDENTS_ANNEE 100000
-
-typedef struct {
-    int annee;
-    char tab[NB_ACCIDENTS_ANNEE]; /* Pour comparer avec le numéro de la ligne lue */
-    int accidents; /* Nombre d'accidents */
-    int indemnes;
-    int morts;
-    int blesses_graves;
-    int blesses_legers;
-} Annee;
-
-int yearData(char* nomFichier, int annee);
-void affichage(Annee tableau[], int annee);
-int menu(char* nomFichier);
+#include "yearData.h"
 
 int yearData(char* nomFichier, int annee) {  
     
     FILE* fichier = fopen(nomFichier, "r");
 
     if (fichier == NULL) {
-        printf("Fichier incorrect.\n");
+        printf("Fichier incorrect. ");
         return 1;
     }
 
@@ -48,50 +28,50 @@ int yearData(char* nomFichier, int annee) {
         for (int j = 0; j < NB_ACCIDENTS_ANNEE; j++) tableau[i].tab[j] = 0;
     }
 
-    int a, b, c, d, e, f;
+    int a, b, c, d, e, f;   /* Champs inutilsés */
+    int annee_lue;          /* Champ 1 */
+    int numero_accident;    /* Champ 2*/
+    int severite;           /* Champ 6 */
     int nombre_accidents_max = 0;
-    int numero_ligne = 2;
-    int annee_lue;
-    int numero_accident;
-    int severite;
-    int nombre_lignes_ko = 0;
+    int numero_ligne = 2;   /* On a sauté la première ligne */
+    int nombre_lignes_ko_annee = 0;
+    int nombre_lignes_ko_severite = 0;
     int retour;
 
     while ((retour = fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee_lue, &numero_accident,
                   &a, &b, &c, &severite, &d, &e, &f)) == 9) {
         
         if (annee_lue < PREMIERE_ANNEE || annee_lue >= PREMIERE_ANNEE + NB_ANNEES) {
-            printf("Ligne %d ignoree : annee incorrecte.\n", numero_ligne);
-            nombre_lignes_ko++;
+            // printf("Ligne %d ignoree : %d annee incorrecte.\n", numero_ligne, annee_lue);
+            nombre_lignes_ko_annee++;
             continue; /* on ne traite pas cette ligne */
         }
 
         if (numero_accident >= NB_ACCIDENTS_ANNEE) {
             printf("Relancez le programme en augmentant NB_ACCIDENTS_ANNEE.\n");
             return 1;
-
         }
 
         /* On se positionne sur la bonne case du tableau entre 0 et 19 */
         Annee *resultat = &tableau[annee_lue - PREMIERE_ANNEE];
 
-        /* On compte le nombre d'accidents total par année */
+        /* On compte le nombre d'accidents total par année : 1 = déjà compté */
         if (resultat->tab[numero_accident] != 1) {
             resultat->tab[numero_accident] = 1;
             resultat->accidents++;
         }
 
-        // KO : if (numero_accident > resultat->accidents) resultat->accidents = numero_accident;
+        // Méthode KO : if (numero_accident > resultat->accidents) resultat->accidents = numero_accident;
         // Il manque des numéros d'accidents entre 2005 et 2010
         // Faire un tableau avec les numéros précédents et si différent alors resultat->accidents++
 
         if (severite < 1 || severite > 4) {
             // printf("Ligne %d ignoree : %d severite incorrecte.\n", numero_ligne, severite);
-            nombre_lignes_ko++;
+            nombre_lignes_ko_severite++;
             continue; /* on ne traite pas cette ligne */
         }
 
-        /* On compte les nombres des différents types de sévérités par année */
+        /* On compte le nombres des différents types de sévérités par année */
         switch (severite) {
         case 1:
             resultat->indemnes++;
@@ -111,20 +91,29 @@ int yearData(char* nomFichier, int annee) {
     }
 
     if (retour != -1) {
-        printf("Format ligne incorrect.\n", numero_ligne);
+        printf("Format ligne %d incorrect. Verifiez fichier en entree.\n", numero_ligne);
         return 1;
     }
 
-    if (nombre_lignes_ko != 0) printf("\nControle : Nombre de lignes incorrectes = %d ?\n\n", nombre_lignes_ko);
+    if (nombre_lignes_ko_annee != 0) 
+        printf("\n *** Attention : Nombre de lignes avec une annee incorrecte = %d ***\n", nombre_lignes_ko_annee);
+
+    if (nombre_lignes_ko_severite != 0) 
+        printf("\n *** Attention : Nombre de lignes avec une severite incorrecte = %d ***\n", nombre_lignes_ko_severite);
 
     for (int i = 0; i < NB_ANNEES; ++i) nombre_accidents_max+=tableau[i].accidents;
 
-    printf("Controle : Nombre d'accidents max : %d / ", NB_ACCIDENTS_MAX);
-    printf("Nombre total d'accidents comptes : %d\n", nombre_accidents_max);
-
-    if (fclose(fichier) == -1) {
-    printf("Erreur lors de la fermeture du fichier.\n");
+    /* Le nombre d'accidents comptés n'est pas bon */
+    if (nombre_accidents_max == 0) { 
+        printf("\n *** Attention : Aucun accident compte, verifiez fichier en entree ***\n");
+        return 1;
     }
+    
+    if (nombre_accidents_max != NB_ACCIDENTS_MAX) 
+        printf("\n *** Attention : Verifez nombre total d'accidents comptes : %d ***\n", nombre_accidents_max);
+
+    if (fclose(fichier) == -1) 
+        printf("Erreur lors de la fermeture du fichier.\n");
 
     affichage(tableau, annee);
     return 0;
@@ -176,23 +165,6 @@ void affichage(Annee tableau[], int annee) {
     printf("%d meilleure annee [%d accidents]\n\n", tableau[k].annee, meilleure);
     printf("%d pire annee [%d accidents]\n", tableau[j].annee, pire);
 
-
- /*   printf("+-----------------------------------------------------------------------------------+\n");
-    printf("| %-6s | %-13s | %-10s | %-7s | %-15s | %-15s |\n",
-           "Annee", "Nb Accidents", "Indemnes", "Morts", "Blesses graves", "Blesses legers");
-    printf("+-----------------------------------------------------------------------------------+\n");
-
-    for (int i = 0; i < NB_ANNEES; ++i) {
-        printf("| %-6d | %13d | %10d | %7d | %15d | %15d |\n",
-               tableau[i].annee,
-               tableau[i].accidents, 
-               tableau[i].indemnes,
-               tableau[i].morts,
-               tableau[i].blesses_graves,
-               tableau[i].blesses_legers);
-        }
-    printf("+-----------------------------------------------------------------------------------+\n\n");
-    */
 }
 
 int menu(char* nomFichier) {
@@ -200,29 +172,26 @@ int menu(char* nomFichier) {
     char reponse[64];
     int annee;
     char* fin;
-    int retour = 0;
 
     do {
-        printf("\n\n");
-        printf("Entrez l'annee pour laquelle vous souhaitez voir les statistiques.\n");
+        printf("\n");
+        printf("Pour quelle annee souhaitez-vous consulter les statistiques ?\n");
         printf("Pour terminer, tapez Exit. A vous : ");
         scanf("%s",reponse); 
         if (strcmp(reponse,"Exit") == 0) break; 
-        annee = (int) strtol(reponse, &fin, 10); /* Conversion en entier */
+        annee = (int) strtol(reponse, &fin, 10); /* Conversion en décimal */
         if (*fin != '\0') {
             printf("Saisie invalide.\n");
-            retour = 1;
             continue;;
         }
         if (annee < 2005 || annee > 2024) {
             printf("L'annee doit etre comprise entre 2005 et 2024.\n");
-            retour = 1;
             continue;;
         }
         if (yearData(nomFichier,annee) == 1) return 1;
     } while (strcmp(reponse,"Exit") != 0); 
 
-    return retour;
+    return 0;
 }
 
 int main(int argc, char** argv) {
@@ -238,6 +207,8 @@ int main(int argc, char** argv) {
     // char* nomFichier = "cy_crash_tech_small_sorted.csv";
     // char* nomFichier = "cy_crash_tech_small2_shuffled.csv";
     // char* nomFichier = "cy_crash_tech_small2_sorted.csv";
+    // char* nomFichier = "cy_crash_tech_tests.csv";
+    // char* nomFichier = "vide.csv";
 
     /* char* nomFichier = argv[2]; */
 
@@ -247,7 +218,11 @@ int main(int argc, char** argv) {
     if (strcmp(argv[1],"CRASH_DATA") == 0) return(crashData(nomFichier));
     */
       
-    return(menu(nomFichier));
+    if (menu(nomFichier) != 0) {
+        printf("Erreur traitement.\n");
+        return 1;
+    }
+    else return 0;
 
     /* printf("Traitement incorrect.\n");
     return 1;*/
