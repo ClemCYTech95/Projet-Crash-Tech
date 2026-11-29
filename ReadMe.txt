@@ -2,7 +2,6 @@ Pour compiler, il suffit de taper "make".
 
 make va lancer les commandes de compilation :
 
-
 - Compiler les fichiers sources (.c) en fichiers objet (.o)
 
 Exemple : cc  -Wall -Wextra -std=c11 -c crashTech.c -o crashTech.o
