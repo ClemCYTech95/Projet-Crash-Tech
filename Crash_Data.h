@@ -35,3 +35,4 @@ Accident *creerAccident(int annee, int collision_id);
 Accident *insererAccident(Accident *a, Accident *n);
 Accident *obtenirAccident(Accident *a, long long cle);
 Vehicule *obtenirVehicule(Accident *a, int id);
+void lireCSV(Accident **arbre, char *nomFichier);
