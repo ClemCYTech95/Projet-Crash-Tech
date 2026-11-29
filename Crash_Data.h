@@ -1,1 +1,30 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 
+typedef struct Victime{
+    int age;
+    int genre;
+    int gravite;
+    struct Victime *suivant;
+}Victime;
+
+
+typedef struct Vehicule{
+    int vehicule_id;
+    int type_trajet;
+    struct Victime *victimes;
+    struct Vehicule *suivant;
+}Vehicule;
+
+
+typedef struct Accident{
+    long long cle;
+    int annee;
+    int collision_id;
+    int hauteur;
+    struct Vehicule *vehicules;
+    struct Accident *gauche;
+    struct Accident *droite;
+}Accident;
