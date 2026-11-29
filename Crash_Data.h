@@ -30,3 +30,4 @@ typedef struct Accident{
 }Accident;
 
 Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite);
+Vehicule *ajouterVehicule(Vehicule *liste, int id, int type_trajet);
