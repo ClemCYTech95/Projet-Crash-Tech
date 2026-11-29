@@ -51,7 +51,7 @@ Accident *insererAccident(Accident *a, Accident *n){
 }
 
 
-Accident *obtenirAccident(Accident *a, long long cle) {
+Accident *obtenirAccident(Accident *a, long long cle){
     if (a == NULL)
         return NULL;
     if (cle == a->cle)
@@ -96,7 +96,7 @@ void ajouterLigne(Accident **arbre, int annee, int collision_id, int vehicule_id
         return;
 }
 
-void lireCSV(Accident **arbre, char *nomFichier) {
+void lireCSV(Accident **arbre, char *nomFichier){
     FILE *fichier = fopen(nomFichier, "r");
     if (fichier == NULL) {
         printf("Erreur ouverture fichier\n");
@@ -122,7 +122,7 @@ void lireCSV(Accident **arbre, char *nomFichier) {
 }
 
 
-int main() {
+int main(){
     Accident *arbre = NULL;
     lireCSV(&arbre, "Projet_Crash_Tech/Crashtest_small.csv");
     return 0;
