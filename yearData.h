@@ -1,7 +1,7 @@
 #define PREMIERE_ANNEE 2005
 #define NB_ANNEES 20
 #define NB_ACCIDENTS_MAX 1286097
-#define NB_ACCIDENTS_ANNEE 100000
+#define NB_ACCIDENTS_ANNEE 100000 /* A AUGMENTER SI BESOIN */
 
 typedef struct {
     int annee;                      /* Case année */

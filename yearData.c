@@ -119,7 +119,7 @@ int yearData(char* nomFichier, int annee) {
     return 0;
 }
 
-void affichage(Annee tableau[], int annee) {
+void affichage(Annee* tableau, int annee) {
 
     int pire = 0; /* Année avec le plus d'accidents */
     int meilleure = NB_ACCIDENTS_ANNEE; /* Année avec le moins d'accidents */
@@ -193,37 +193,3 @@ int menu(char* nomFichier) {
 
     return 0;
 }
-
-int main(int argc, char** argv) {
-  
-    /* if (argc != 3) {
-        printf("Ligne de commande incorrecte.\n");
-        return 1;
-    }*/
-
-    // char* nomFichier = "cy_crash_tech_big_sorted.csv";
-    char* nomFichier = "cy_crash_tech_big_shuffled.csv";
-    // char* nomFichier = "cy_crash_tech_small_shuffled.csv";
-    // char* nomFichier = "cy_crash_tech_small_sorted.csv";
-    // char* nomFichier = "cy_crash_tech_small2_shuffled.csv";
-    // char* nomFichier = "cy_crash_tech_small2_sorted.csv";
-    // char* nomFichier = "cy_crash_tech_tests.csv";
-    // char* nomFichier = "vide.csv";
-
-    /* char* nomFichier = argv[2]; */
-
-    /*
-    if (strcmp(argv[1],"YEAR_DATA") == 0) return(yearData(nomFichier));
-    if (strcmp(argv[1],"AGE_DATA") == 0) return(ageData(nomFichier));
-    if (strcmp(argv[1],"CRASH_DATA") == 0) return(crashData(nomFichier));
-    */
-      
-    if (menu(nomFichier) != 0) {
-        printf("Erreur traitement.\n");
-        return 1;
-    }
-    else return 0;
-
-    /* printf("Traitement incorrect.\n");
-    return 1;*/
-} 
