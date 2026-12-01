@@ -177,16 +177,16 @@ int menu(char* nomFichier) {
         printf("\n");
         printf("Pour quelle annee souhaitez-vous consulter les statistiques ?\n");
         printf("Pour terminer, tapez Exit. A vous : ");
-        scanf("%s",reponse); 
+        scanf("%s",reponse); /* Chaine de caractères */
         if (strcmp(reponse,"Exit") == 0) break; 
-        annee = (int) strtol(reponse, &fin, 10); /* Conversion en décimal */
+        annee = (int) strtol(reponse, &fin, 10); /* Conversion chaine de caractères en décimal */
         if (*fin != '\0') {
             printf("Saisie invalide.\n");
-            continue;;
+            continue;
         }
         if (annee < 2005 || annee > 2024) {
             printf("L'annee doit etre comprise entre 2005 et 2024.\n");
-            continue;;
+            continue;
         }
         if (yearData(nomFichier,annee) == 1) return 1;
     } while (strcmp(reponse,"Exit") != 0); 
