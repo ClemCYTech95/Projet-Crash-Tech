@@ -107,7 +107,7 @@ void lireCSV(Accident **arbre, char *nomFichier){
     int location, user_type, gravite, genre;
     int annee_naissance, type_trajet;
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-        int nb = sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &collision_id, &vehicule_id, &location,
+        int nb = scanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &collision_id, &vehicule_id, &location,
             &user_type, &gravite, &genre, &annee_naissance, &type_trajet);
         if (nb != 9)
             continue;
