@@ -4,15 +4,17 @@ make va lancer les commandes de compilation :
 
 - Compiler les fichiers sources (.c) en fichiers objet (.o)
 
-Exemple : cc  -Wall -Wextra -std=c11 -c crashTech.c -o crashTech.o
+Exemple : cc -Wall -Wextra -std=c11 -c crashTech.c -o crashTech.o
 
 - Assembler les fichiers objets (édition de liens) pour créer un fichier exécutable (.exe)
 
-Exemple : cc  -o crashTech.exe crashTech.o yearData.o 
+Exemple : cc -o crashTech.exe crashTech.o yearData.o 
 
 Pour exécuter le programme, il suffit de taper la ligne de commande suivante :
 
 "./crashTech YEAR_DATA cy_crash_tech_big_shuffled.csv"
+
+Le fichier à traiter doit être stocké au même endroit que le programme (.exe).
 
 Syntaxe ./crashTech type_de_traitement nom_fichier_à_traiter avec type de traitement :
 
