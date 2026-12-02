@@ -1,17 +1,14 @@
-CC ?= gcc
-CFLAGS ?= -Wall -Wextra -std=c11
-TARGET := crashTech.exe
-OBJECTS := crashTech.o yearData.o
+all: exec
 
-.PHONY: all clean
+main.o: crashTech.c yearData.h
+	gcc -c crashTech.c -o crashTech.o
 
-all: $(TARGET)
+yearData.o: yearData.c yearData.h
+	gcc -c yearData.c -o yearData.o
 
-$(TARGET): $(OBJECTS)
-	$(CC) $(LDFLAGS) -o $@ $(OBJECTS) $(LDLIBS)
-
-%.o: %.c yearData.h
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+exec: crashTech.o yearData.o
+	gcc crashTech.o yearData.o -o crashTech.exe
 
 clean:
-	$(RM) $(OBJECTS) $(TARGET)
+	rm -f *.o
+	rm crashTech.exe
