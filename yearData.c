@@ -1,7 +1,9 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "yearData.h"
+
+void vide_buffer() {
+    while (getchar() != '\n') {}
+}
 
 int yearData(char* nomFichier, int annee) {  
     
@@ -169,27 +171,22 @@ void affichage(Annee* tableau, int annee) {
 
 int menu(char* nomFichier) {
 
-    char reponse[64];
-    int annee;
-    char* fin;
-
+    int reponse;
+  
     do {
         printf("\n");
         printf("Pour quelle annee souhaitez-vous consulter les statistiques ?\n");
-        printf("Pour terminer, tapez Exit. A vous : ");
-        scanf("%s",reponse); /* Chaine de caractères */
-        if (strcmp(reponse,"Exit") == 0) break; 
-        annee = (int) strtol(reponse, &fin, 10); /* Conversion chaine de caractères en décimal */
-        if (*fin != '\0') {
-            printf("Saisie invalide.\n");
-            continue;
-        }
-        if (annee < 2005 || annee > 2024) {
+        printf("Pour terminer, tapez 0. A vous : ");
+        scanf("%d",&reponse);
+        vide_buffer();
+        if ((reponse != 0) && (reponse < 2005 || reponse > 2024)) {
             printf("L'annee doit etre comprise entre 2005 et 2024.\n");
             continue;
         }
-        if (yearData(nomFichier,annee) == 1) return 1;
-    } while (strcmp(reponse,"Exit") != 0); 
+        if (reponse != 0) {
+            if (yearData(nomFichier,reponse) == 1) return 1;
+        }
+    } while (reponse != 0); 
 
     return 0;
 }
