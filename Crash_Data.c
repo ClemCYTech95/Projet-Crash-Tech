@@ -117,6 +117,18 @@ void lireCSV(Accident **arbre, char *nomFichier){
     fclose(fichier);
 }
 
+int hauteur(Accident *a){
+
+int max(int a, int b){
+
+Accident *equilibrer(Accident *a){
+
+Accident *rotaG(Accidet *a){
+
+Accident *rotaD(Accident *a){
+
+
+
 
 int main(){
     Accident *arbre = NULL;
