@@ -117,11 +117,11 @@ int yearData(char* nomFichier, int annee) {
     if (fclose(fichier) == -1) 
         printf("Erreur lors de la fermeture du fichier.\n");
 
-    affichage(tableau, annee);
+    affichageAnnee(tableau, annee);
     return 0;
 }
 
-void affichage(Annee* tableau, int annee) {
+void affichageAnnee(Annee* tableau, int annee) {
 
     int pire = 0; /* Année avec le plus d'accidents */
     int meilleure = NB_ACCIDENTS_ANNEE; /* Année avec le moins d'accidents */
@@ -169,7 +169,7 @@ void affichage(Annee* tableau, int annee) {
 
 }
 
-int menu(char* nomFichier) {
+int menuYearData(char* nomFichier) {
 
     int reponse;
   

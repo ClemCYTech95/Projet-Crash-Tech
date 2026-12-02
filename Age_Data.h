@@ -23,6 +23,6 @@ float statType(Chainon *p, int type);
 float statGender(Chainon *p, int genre);
 void affichage(Chainon *p);
 void affichage2(Chainon *p, int reponse_genre, int reponse_type);
-void ouvrirFichier(FILE *f, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type);
+void ouvrirFichier(FILE* f, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type);
 void viderBuffer();
-void menu(FILE *f);
+void menuAgeData(char* nomFichier);

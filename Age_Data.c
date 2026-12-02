@@ -160,10 +160,7 @@ void affichage2(Chainon *p, int reponse_genre, int reponse_type){
     printf("|-----|-------------|\n"); 
 }
 
-void ouvrirFichier(FILE *f, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type){
-    if (f == NULL) {
-        printf("Erreur d'ouverture\n");
-    }
+void ouvrirFichier(FILE* f, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type){
     
     int year, gender, type, birth_year;
     int a,b,c,d,e;
@@ -195,10 +192,16 @@ void viderBuffer(){//si la réponse est un char
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-void menu(FILE *f){
+void menuAgeData(char* nomFichier){
     int reponse_pyramide = 0, reponse_genre = 0, reponse_type = 0;//initialisation des variables
     
-    printf("Voullez vous afficher la pyramide des ages ( oui = 1 / non = 2): ");
+    FILE *f = fopen(nomFichier, "r");
+
+    if (f == NULL) {
+        printf("Erreur d'ouverture\n");
+    }
+
+    printf("Voulez-vous afficher la pyramide des ages ( oui = 1 / non = 2): ");
     scanf("%d", &reponse_pyramide);
     while ( reponse_pyramide != 1 && reponse_pyramide != 2 ){
         viderBuffer();
@@ -245,19 +248,6 @@ void menu(FILE *f){
             ouvrirFichier(f, 2, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         }
     }
+    fclose(f);
 }
 
-int main(){ //int argc, char ** argv 
-    //FILE *fichier = fopen("cy_crash_tech_small_shuffled.csv", "r");//lecture du fichier
-    //FILE *fichier = fopen("cy_crash_tech_small_sorted.csv", "r");    
-    //FILE *fichier = fopen("cy_crash_tech_big_sorted.csv", "r");
-    //FILE *fichier = fopen("cy_crash_tech_big_shuffled.csv", "r");
-    //FILE *fichier = fopen("cy_crash_tech_small2_shuffled.csv", "r");
-    FILE *fichier = fopen("cy_crash_tech_small2_sorted.csv", "r");
-
-    menu(fichier);
-
-    fclose(fichier);
-    
-    return 0;
-}
