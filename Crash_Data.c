@@ -102,7 +102,7 @@ void lireCSV(Accident **arbre, char *nomFichier){
         printf("Erreur ouverture fichier\n");
         return;
     }
-    char ligne[1024];
+    char ligne[1000];
     int annee, collision_id, vehicule_id;
     int location, user_type, gravite, genre;
     int annee_naissance, type_trajet;
