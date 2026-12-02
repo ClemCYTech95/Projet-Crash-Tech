@@ -11,6 +11,7 @@ Age_Data.o: Age_Data.c Age_Data.h
 
 exec: main.o yearData.o Age_Data.o
 	gcc main.o yearData.o Age_Data.o -o crashTech.exe
+# Pas besoin de l'extension .exe sous Linux
 
 clean:
 	rm -f *.o
