@@ -1,4 +1,4 @@
-#include "Age_Data.h"
+#include "ageData.h"
 
 void ajoutStat(Chainon *p, int type, int genre){//Sert à ajouter les stats plutot que de mettre dans insertion
     if ( type == 1 ){
@@ -108,7 +108,7 @@ float statGender(Chainon *p, int genre){//Permet de calculer les pourcentages de
     }
 }
 
-void affichage(Chainon *p) {
+void affichageAge(Chainon *p) {
     Chainon *actuel = p;
 
     printf("_______________AFFICHAGE PYRAMIDE DES AGES_______________\n\n");
@@ -131,7 +131,7 @@ void affichage(Chainon *p) {
     printf("|-----|------------|----------|--------|--------|--------|\n"); 
 }
 
-void affichage2(Chainon *p, int reponse_genre, int reponse_type){
+void affichageAge2(Chainon *p, int reponse_genre, int reponse_type){
     Chainon *actuel = p;
 
     if ( reponse_type == 1 ){
@@ -160,7 +160,13 @@ void affichage2(Chainon *p, int reponse_genre, int reponse_type){
     printf("|-----|-------------|\n"); 
 }
 
-void ouvrirFichier(FILE* f, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type){
+void ouvrirFichier(char* nomFichier, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type){
+    FILE *f = fopen(nomFichier, "r");
+    
+    if (f == NULL) {
+        printf("Fichier incorrect. ");
+        exit(1);
+    }
     
     int year, gender, type, birth_year;
     int a,b,c,d,e;
@@ -181,10 +187,11 @@ void ouvrirFichier(FILE* f, int t1, int t2, int g1, int g2, int reponse_genre, i
         }
     }
     if ( reponse_pyramide == 1){
-        affichage(p);
+        affichageAge(p);
     } else {
-        affichage2(p, reponse_genre, reponse_type); 
+        affichageAge2(p, reponse_genre, reponse_type); 
     }
+    fclose(f);    
 }
 
 void viderBuffer(){//si la réponse est un char
@@ -192,15 +199,9 @@ void viderBuffer(){//si la réponse est un char
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-void menuAgeData(char* nomFichier){
+int menuAge(char *nomFichier){
     int reponse_pyramide = 0, reponse_genre = 0, reponse_type = 0;//initialisation des variables
     
-    FILE *f = fopen(nomFichier, "r");
-
-    if (f == NULL) {
-        printf("Erreur d'ouverture\n");
-    }
-
     printf("Voulez-vous afficher la pyramide des ages ( oui = 1 / non = 2): ");
     scanf("%d", &reponse_pyramide);
     while ( reponse_pyramide != 1 && reponse_pyramide != 2 ){
@@ -210,9 +211,8 @@ void menuAgeData(char* nomFichier){
     }
 
     if ( reponse_pyramide == 1 ){
-        ouvrirFichier(f, 0, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+        ouvrirFichier(nomFichier, 0, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         reponse_pyramide = 2;
-        rewind(f);//très important, remet le curseur au début du fichier cvs sinon le deuxième affichage sera vide
     }
     
     printf("Quel genre (homme = 1/ femme = 2) : ");
@@ -233,21 +233,20 @@ void menuAgeData(char* nomFichier){
     
     if ( reponse_genre == 1 ){
         if ( reponse_type == 1 ){
-            ouvrirFichier(f, 0, 2, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+            ouvrirFichier(nomFichier, 0, 2, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         } else if ( reponse_type == 2){
-            ouvrirFichier(f, 1, 3, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+            ouvrirFichier(nomFichier, 1, 3, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         } else {
-            ouvrirFichier(f, 2, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+            ouvrirFichier(nomFichier, 2, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         }
     } else {
         if ( reponse_type == 1 ){
-            ouvrirFichier(f, 0, 2, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+            ouvrirFichier(nomFichier, 0, 2, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         } else if ( reponse_type == 2){
-            ouvrirFichier(f, 1, 3, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+            ouvrirFichier(nomFichier, 1, 3, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         } else {
-            ouvrirFichier(f, 2, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
+            ouvrirFichier(nomFichier, 2, 4, 1, 2, reponse_genre, reponse_pyramide, reponse_type);
         }
     }
-    fclose(f);
+    return 0;
 }
-
