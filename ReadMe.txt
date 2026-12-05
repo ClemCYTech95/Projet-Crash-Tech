@@ -1,22 +1,24 @@
 Pour compiler, il suffit de taper "make".
 
-make va lancer les commandes de compilation :
+make va lancer les commandes de compilation suivantes :
 
 - Compiler les fichiers sources (.c) en fichiers objet (.o)
 
-Exemple : cc -Wall -Wextra -std=c11 -c crashTech.c -o crashTech.o
+Exemple : "gcc -c yearData.c -o yearData.o"
 
 - Assembler les fichiers objets (édition de liens) pour créer un fichier exécutable (.exe)
 
-Exemple : cc -o crashTech.exe crashTech.o yearData.o 
+Exemple : "gcc main.o yearData.o ageData.o -o crashTech.exe"
 
 Pour exécuter le programme, il suffit de taper la ligne de commande suivante :
 
-"./crashTech YEAR_DATA cy_crash_tech_big_shuffled.csv"
+Syntaxe ./crashTech type_de_traitement nom_fichier_à_traiter
 
-Le fichier à traiter doit être stocké au même endroit que le programme (.exe).
+Exemple : "./crashTech YEAR_DATA cy_crash_tech_big_shuffled.csv"
 
-Syntaxe ./crashTech type_de_traitement nom_fichier_à_traiter avec type de traitement :
+Le fichier à traiter doit être stocké au même endroit que le programme.
+
+Type de traitement :
 
 YEAR_DATA
 
@@ -36,4 +38,4 @@ L’utilisateur doit indiquer l’année et l’ID de l’accident et le program
 
 Pour faire le ménage, il suffit de taper "make clean".
 
-Cette commande va supprimer les fichiers objets (.o) et exécutables (.exe).
+Cette commande va supprimer tous les fichiers objets (.o) et exécutables (.exe).
