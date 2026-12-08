@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include <stdlib.h>
+
 typedef struct Age{
     int age;
     int nbr_type1;   // 1 = conducteur
@@ -18,8 +21,8 @@ int calculAge(int annee, int naissance);
 Chainon *insertion(Chainon *p, int age,int type, int genre);
 float statType(Chainon *p, int type);
 float statGender(Chainon *p, int genre);
-void affichageAge(Chainon *p);
-void affichageAge2(Chainon *p, int reponse_genre, int reponse_type);
-void ouvrirFichier(char *nomFichier, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type);
+void affichageAge(Chainon *p, int reponse_tranche, int ageMin, int ageMax, int pas);
+void affichageAge2(Chainon *p, int reponse_genre, int reponse_type, int reponse_tranche, int ageMin, int ageMax, int pas);
+void ouvrirFichier(char* nomFichier, int t1, int t2, int g1, int g2, int reponse_genre, int reponse_pyramide, int reponse_type, int reponse_tranche, int ageMin, int ageMax, int pas);
 void viderBuffer();
 int menuAge(char *nomFichier);
