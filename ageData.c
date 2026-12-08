@@ -270,7 +270,7 @@ void viderBuffer(){//si la réponse est un char
 
 int menuAge(char *nomFichier){
     int reponse_pyramide = 0, reponse_genre = 0, reponse_type = 0, reponse_tranche;//initialisation des variables
-    int ageMin = 0, ageMax = 0, pas = 0;
+    int ageMin = -1, ageMax = 0, pas = 0;
 
     printf("\nVoulez-vous afficher par tranche d'age ? (1 = Oui / 2 = Non) : ");
     scanf("%d", &reponse_tranche);
