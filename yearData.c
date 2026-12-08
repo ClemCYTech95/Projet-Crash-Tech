@@ -164,8 +164,8 @@ void affichageAnnee(Annee* tableau, int annee) {
 
     printf("BONUS\n");
     printf("-----\n\n");
-    printf("%d meilleure annee [%d accidents]\n\n", tableau[k].annee, meilleure);
-    printf("%d pire annee [%d accidents]\n", tableau[j].annee, pire);
+    printf("%d Meilleure annee avec %d accidents\n\n", tableau[k].annee, meilleure);
+    printf("%d Pire annee avec %d accidents\n", tableau[j].annee, pire);
 
 }
 

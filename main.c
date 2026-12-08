@@ -4,7 +4,12 @@
 #include "ageData.h"
 
 int main(int argc, char** argv) {
-  
+
+    if (argc == 2 && strcmp(argv[1], "-h") == 0) {
+        printf("\nSyntaxe ./crashTech type_de_traitement nom_fichier_a_traiter\n\n");
+        return 0;
+    }
+
     if (argc != 3) {
         printf("Ligne de commande incorrecte.\n");
         return 1;
@@ -23,7 +28,7 @@ int main(int argc, char** argv) {
     if (strcmp(argv[1],"YEAR_DATA") == 0) retour=menuYearData(nomFichier);
     if (strcmp(argv[1],"AGE_DATA") == 0) menuAge(nomFichier);
     // if (strcmp(argv[1],"CRASH_DATA") == 0) retour=menuCrashData(nomFichier);
-      
+    
     if (retour != 0) {
         printf("Erreur traitement.\n");
         return 1;
