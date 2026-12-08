@@ -247,7 +247,61 @@ Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicul
         return arbre;
     return arbre;
 }
+
 */
+Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicule_id, int type_trajet,
+                       int age, int genre, int gravite) {
+
+    long long cle = annee * 1000000LL + collision_id;
+
+    // Initialisation de la hauteur pour l'insertion AVL
+    int h = 0;
+
+    // Recherche de l'accident
+    Accident *a = obtenirAccident(arbre, cle);
+
+    // Si l'accident n'existe pas, on le crée et on l'insère
+    if (a == NULL) {
+        a = creerAccident(annee, collision_id);
+
+        if (a == NULL)
+            return arbre;
+
+        arbre = insertionAVL(arbre, a, &h);
+
+        // Récupération de l'accident dans l'arbre
+        a = obtenirAccident(arbre, cle);
+    }
+
+    // Recherche du véhicule dans l'accident
+    Vehicule *v = obtenirVehicule(a, vehicule_id);
+
+    // Si le véhicule n'existe pas, on le crée
+    if (v == NULL) {
+        Vehicule *ancienneListe = a->vehicules;
+
+        a->vehicules = ajouterVehicule(a->vehicules,
+                                       vehicule_id, type_trajet);
+
+        // Vérification de l'allocation mémoire
+        if (a->vehicules == ancienneListe)
+            return arbre;
+
+        v = a->vehicules;
+    }
+
+    // Ajout de la victime au véhicule
+    Victime *ancienneListe = v->victimes;
+
+    v->victimes = ajouterVictime(v->victimes,
+                                 age, genre, gravite);
+
+    // Vérification de l'allocation mémoire
+    if (v->victimes == ancienneListe)
+        return arbre;
+
+    return arbre;
+}
 
 Accident *rechercheAVL(Accident *a, long long cle){
     if ( a == NULL ){
@@ -290,6 +344,7 @@ Accident *lireCSV(Accident *arbre, char *nomFichier){
         
         int age = annee - annee_naissance;
         arbre = ajouterLigne(arbre, annee, collision_id, vehicule_id, type_trajet, age, genre, gravite);
+        long long cle = annee * 1000000LL + collision_id;
         affichage(arbre, arbre->cle);
     }
     fclose(fichier);
