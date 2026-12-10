@@ -2,7 +2,7 @@
 #include "yearData.h"
 
 void vide_buffer() {
-    while (getchar() != '\n') {}
+    while (getchar() != '\n') ;
 }
 
 int yearData(char* nomFichier, int annee) {  
@@ -172,18 +172,18 @@ void affichageAnnee(Annee* tableau, int annee) {
 int menuYearData(char* nomFichier) {
 
     int reponse;
+    int verif;
   
     do {
         printf("\n");
         printf("Pour quelle annee souhaitez-vous consulter les statistiques ?\n");
         printf("Pour terminer, tapez 0. A vous : ");
-        scanf("%d",&reponse);
+        verif=scanf("%d",&reponse);
         vide_buffer();
-        if ((reponse != 0) && (reponse < 2005 || reponse > 2024)) {
+        if (((reponse != 0) && (reponse < 2005 || reponse > 2024)) || verif != 1) {
             printf("L'annee doit etre comprise entre 2005 et 2024.\n");
-            continue;
         }
-        if (reponse != 0) {
+        else if (reponse != 0) {
             if (yearData(nomFichier,reponse) == 1) return 1;
         }
     } while (reponse != 0); 
