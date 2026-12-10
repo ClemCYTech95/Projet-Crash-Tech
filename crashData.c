@@ -1,37 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "crashData.h"
 
     //liberer memoire
     //regler problèmes d'erreurs si il y en a 
     //faire un .h
     //insert dans l'ordre croissant (bonus)
-
-typedef struct Victime{
-    int age;
-    int genre;
-    int gravite;
-    struct Victime *suivant;
-}Victime;
-
-
-typedef struct Vehicule{
-    int vehicule_id;
-    int type_trajet;
-    struct Victime *victimes;
-    struct Vehicule *suivant;
-}Vehicule;
-
-
-typedef struct Accident{
-    long long cle;
-    int annee;
-    int collision_id;
-    int hauteur;
-    int eq;
-    struct Vehicule *vehicules;
-    struct Accident *fg;
-    struct Accident *fd;
-}Accident;
 
 
 Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite){
@@ -79,7 +53,7 @@ Accident *creerAccident(int annee, int collision_id){
     return n;
 }
 
-void viderBuffer(){//si la réponse est un char
+void viderBuffer2(){//si la réponse est un char
     while (getchar() != '\n') {}
 }
 
@@ -360,7 +334,7 @@ void menuCrash(Accident *arbre){
     printf("Indiquez l'annee: ");
     scanf("%d", &reponse_annee);
     while ( reponse_annee < 2005 || reponse_annee > 2024 ){
-        viderBuffer();
+        viderBuffer2();
         printf("Veuillez entrer une annee valide : ");
         scanf("%d", &reponse_annee);
     }
@@ -368,21 +342,10 @@ void menuCrash(Accident *arbre){
     printf("Indiquez le collision ID: ");
     scanf("%d", &reponse_collision);
     while ( reponse_collision < 1 ){
-        viderBuffer();
+        viderBuffer2();
         printf("Veuillez entrer un collision ID valide : ");
         scanf("%d", &reponse_collision);
     }
 
     affichage(arbre, reponse_collision, reponse_annee);
-}
-
-
-int main(){
-    Accident *arbre = NULL;
-
-    arbre = lireCSV(arbre, "cy_crash_tech_big_sorted.csv");
-    
-    menuCrash(arbre);
-
-    return 0;
 }
