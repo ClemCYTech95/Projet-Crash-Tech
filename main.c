@@ -31,7 +31,7 @@ int main(int argc, char** argv) {
     if (strcmp(argv[1],"YEAR_DATA") == 0) retour=menuYearData(nomFichier);
     if (strcmp(argv[1],"AGE_DATA") == 0) menuAge(nomFichier);
     if (strcmp(argv[1],"CRASH_DATA") == 0) {
-        arbre = lireCSV(arbre, "cy_crash_tech_big_sorted.csv");
+        arbre = lireCSV(arbre,nomFichier);
         menuCrash(arbre);
     }       
             
