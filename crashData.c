@@ -2,8 +2,6 @@
 #include <stdlib.h>
 #include "crashData.h"
 
-   //libérer mémoire
-
 Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite){
     Victime *n = malloc(sizeof(Victime));
     if (n == NULL){
@@ -286,6 +284,29 @@ Accident *lireCSV(Accident *arbre, char *nomFichier){
     return arbre;
 }
 
+void libererAccidents(Accident *arbre){
+    if (arbre == NULL){
+        return;
+    }
+
+    libererAccidents(arbre->fg);
+    libererAccidents(arbre->fd);
+
+    Vehicule *vehicule = arbre->vehicules;
+    while (vehicule != NULL){
+        Vehicule *vehiculeSuivant = vehicule->suivant;
+        Victime *victime = vehicule->victimes;
+        while (victime != NULL){
+            Victime *victimeSuivante = victime->suivant;
+            free(victime);
+            victime = victimeSuivante;
+        }
+        free(vehicule);
+        vehicule = vehiculeSuivant;
+    }
+    free(arbre);
+}
+
 void menuCrash(Accident *arbre){
     int reponse_collision = 0, reponse_annee = 0;
 
@@ -306,4 +327,5 @@ void menuCrash(Accident *arbre){
     }
 
     affichage(arbre, reponse_collision, reponse_annee);
+    libererAccidents(arbre);
 }
