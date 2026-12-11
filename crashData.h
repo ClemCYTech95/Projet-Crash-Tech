@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 typedef struct Victime{
     int age;
@@ -22,7 +21,6 @@ typedef struct Accident{
     long long cle;
     int annee;
     int collision_id;
-    int hauteur;
     int eq;
     struct Vehicule *vehicules;
     struct Accident *fg;
@@ -41,12 +39,10 @@ Accident* doubleRotationDroite(Accident* a);
 Accident* doubleRotationGauche(Accident* a);
 Accident* equilibrageAVL(Accident* a);
 Accident* insertionAVL(Accident* a, Accident *n, int *h);
-int hauteur(Accident* a);
 Accident *obtenirAccident(Accident *a, long long cle);
 Vehicule *obtenirVehicule(Accident *a, int id);
 Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicule_id, int type_trajet, int age, int genre, int gravite);
 Accident *rechercheAVL(Accident *a, long long cle);
 void affichage(Accident *a, int reponse_collision, int reponse_annee);
-void afficherAVL(Accident *a );
 Accident *lireCSV(Accident *arbre, char *nomFichier);
 void menuCrash(Accident *arbre);
