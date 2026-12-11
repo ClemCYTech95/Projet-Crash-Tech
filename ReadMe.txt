@@ -16,6 +16,15 @@ Syntaxe ./crashTech type_de_traitement nom_fichier_à_traiter
 
 Exemple : "./crashTech YEAR_DATA cy_crash_tech_big_shuffled.csv"
 
+Les fichiers disponibles :
+
+cy_crash_tech_big_shuffled.csv
+cy_crash_tech_big_sorted.csv
+cy_crash_tech_small_shuffled.csv
+cy_crash_tech_small_sorted.csv
+cy_crash_tech_small2_shuffled.csv
+cy_crash_tech_small2_sorted.csv
+
 Le fichier à traiter doit être stocké au même endroit que le programme.
 
 Type de traitement :
