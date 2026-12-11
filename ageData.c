@@ -260,7 +260,12 @@ void ouvrirFichier(char* nomFichier, int t1, int t2, int g1, int g2, int reponse
     } else {
         affichageAge2(p, reponse_genre, reponse_type, reponse_tranche, ageMin, ageMax, pas); 
     }
-    fclose(f);    
+    fclose(f);
+    while (p != NULL){//libérer mémoire après fermeture du fichier
+        Chainon *suivant = p->suivant;
+        free(p);
+        p = suivant;
+    }
 }
 
 void viderBuffer(){//si la réponse est un char
