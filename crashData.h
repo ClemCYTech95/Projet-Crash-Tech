@@ -42,7 +42,6 @@ Accident* insertionAVL(Accident* a, Accident *n, int *h);
 Accident *obtenirAccident(Accident *a, long long cle);
 Vehicule *obtenirVehicule(Accident *a, int id);
 Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicule_id, int type_trajet, int age, int genre, int gravite);
-Accident *rechercheAVL(Accident *a, long long cle);
 void affichage(Accident *a, int reponse_collision, int reponse_annee);
 Accident *lireCSV(Accident *arbre, char *nomFichier);
 void libererAccidents(Accident *arbre);
