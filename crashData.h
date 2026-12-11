@@ -46,3 +46,4 @@ Accident *rechercheAVL(Accident *a, long long cle);
 void affichage(Accident *a, int reponse_collision, int reponse_annee);
 Accident *lireCSV(Accident *arbre, char *nomFichier);
 void menuCrash(Accident *arbre);
+void menuCrash(Accident *arbre);
