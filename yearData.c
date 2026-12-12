@@ -65,7 +65,7 @@ int yearData(char* nomFichier, int annee) {
 
         // Méthode KO : if (numero_accident > resultat->accidents) resultat->accidents = numero_accident;
         // Il manque des numéros d'accidents entre 2005 et 2010
-        // Faire un tableau avec les numéros précédents et si différent alors resultat->accidents++
+        // Solution = Faire un tableau avec les numéros déjà lus et resultat->accidents++ seulement si c'est un nouveau accident
 
         if (severite < 1 || severite > 4) {
             // printf("Ligne %d ignoree : %d severite incorrecte.\n", numero_ligne, severite);
