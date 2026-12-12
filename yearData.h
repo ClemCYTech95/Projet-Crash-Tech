@@ -14,6 +14,6 @@ typedef struct {
 } Annee;
 
 int yearData(char* nomFichier, int annee);
-void affichageAnnee(Annee tableau[], int annee);
+void affichageAnnee(Annee* tableau, int annee);
 int menuYearData(char* nomFichier);
 void vide_buffer();
