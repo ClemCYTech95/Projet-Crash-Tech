@@ -30,7 +30,7 @@ Vehicule *ajouterVehicule(Vehicule *liste, int id, int type_trajet){//ajoute vé
 }
 
 
-Accident *creerAccident(int annee, int collision_id){
+Accident *creerAccident(int annee, int collision_id){//Création nœud de l'arbre (Accident)
     Accident *n = malloc(sizeof(Accident));
     if (n == NULL){
         printf("ERREUR : allocation de la memoire");
@@ -178,7 +178,7 @@ Vehicule *obtenirVehicule(Accident *a, int id){//recherche un véhicule dans la 
     return NULL;
 }
 
-//insère une ligne dans le csv
+//Insérer Accident dans arbre AVL
 Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicule_id, int type_trajet, int age, int genre, int gravite) {
     long long cle = annee * 100000000LL + collision_id;
     int h = 0;
@@ -200,7 +200,7 @@ Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicul
     return arbre;
 }
 
-//affiche toutes les données d'un accident (véhicul,victime)
+//affiche toutes les données d'un accident (véhicule,victime)
 void affichage(Accident *a, int reponse_collision, int reponse_annee){
     if (a == NULL ){
         printf("Aucun accident existe.");
@@ -266,7 +266,7 @@ void affichage(Accident *a, int reponse_collision, int reponse_annee){
     }
 }
 
-Accident *lireCSV(Accident *arbre, char *nomFichier){
+Accident *lireCSV(Accident *arbre, char *nomFichier){//Lecture des champs de chaque ligne du fichier pour créer l'arbre
     FILE *fichier = fopen(nomFichier, "r");
     if (fichier == NULL) {
         printf("Erreur ouverture fichier\n");
@@ -275,12 +275,12 @@ Accident *lireCSV(Accident *arbre, char *nomFichier){
 
     char ligne[1024];
     int annee, collision_id, vehicule_id;
-    int location, user_type, gravite, genre;
+    int a, b, gravite, genre;
     int annee_naissance, type_trajet;
 
     fgets(ligne, sizeof(ligne), fichier);
-    while (fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &collision_id, &vehicule_id, &location,
-            &user_type, &gravite, &genre, &annee_naissance, &type_trajet)==9) {
+    while (fscanf(fichier, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &collision_id, &vehicule_id, &a,
+            &b, &gravite, &genre, &annee_naissance, &type_trajet)==9) {
         
         int age = annee - annee_naissance;
         arbre = ajouterLigne(arbre, annee, collision_id, vehicule_id, type_trajet, age, genre, gravite);
@@ -315,7 +315,7 @@ void libererAccidents(Accident *arbre){//libère en récursif l'avl ainsi que le
     free(arbre);
 }
 
-void menuCrash(Accident *arbre){
+void menuCrash(Accident *arbre){//Interface utilisateur
     int reponse_collision = 0, reponse_annee = 0;
 
     printf("Indiquez l'annee: ");
