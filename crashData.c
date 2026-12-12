@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "crashData.h"
 
-Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite){
+Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite){//ajoute victime en début de la liste chainée 
     Victime *n = malloc(sizeof(Victime));
     if (n == NULL){
         printf("ERREUR : allocation de la memoire");
@@ -16,7 +16,7 @@ Victime *ajouterVictime(Victime *liste, int age, int genre, int gravite){
 }
 
 
-Vehicule *ajouterVehicule(Vehicule *liste, int id, int type_trajet){
+Vehicule *ajouterVehicule(Vehicule *liste, int id, int type_trajet){//ajoute véhicule en début de la liste chainée
     Vehicule *n = malloc(sizeof(Vehicule));
     if (n == NULL){
         printf("ERREUR : allocation de la memoire");
@@ -57,6 +57,8 @@ int min(int a, int b) {
 int max(int a, int b) {
     return (a > b) ? a : b;
 }
+
+//fonctions de gestion de l'avl
 
 Accident* rotationGauche(Accident* a) {
     if (a == NULL || a->fd == NULL) {
@@ -152,7 +154,8 @@ Accident* insertionAVL(Accident* a, Accident *n, int *h) {
     return a;
 }
 
-Accident *obtenirAccident(Accident *a, long long cle){
+
+Accident *obtenirAccident(Accident *a, long long cle){//recherche un accident dans l'avl avec la clé
     if (a == NULL)
         return NULL;
     if (cle == a->cle)
@@ -162,7 +165,7 @@ Accident *obtenirAccident(Accident *a, long long cle){
     return obtenirAccident(a->fd, cle);
 }
 
-Vehicule *obtenirVehicule(Accident *a, int id){
+Vehicule *obtenirVehicule(Accident *a, int id){//recherche un véhicule dans la liste, avec id de l'accident en entrée
     if (a == NULL){
         return NULL;
     }
@@ -175,6 +178,7 @@ Vehicule *obtenirVehicule(Accident *a, int id){
     return NULL;
 }
 
+//insère une ligne dans le csv
 Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicule_id, int type_trajet, int age, int genre, int gravite) {
     long long cle = annee * 100000000LL + collision_id;
     int h = 0;
@@ -190,11 +194,13 @@ Accident *ajouterLigne(Accident *arbre, int annee, int collision_id, int vehicul
         v = a->vehicules;// et on l'insère
     }
 
+    //ajoute victime au véhicule concerné
     v->victimes = ajouterVictime(v->victimes, age, genre, gravite);//sinon on ajoute directement victime
 
     return arbre;
 }
 
+//affiche toutes les données d'un accident (véhicul,victime)
 void affichage(Accident *a, int reponse_collision, int reponse_annee){
     if (a == NULL ){
         printf("Aucun accident existe.");
@@ -284,7 +290,7 @@ Accident *lireCSV(Accident *arbre, char *nomFichier){
     return arbre;
 }
 
-void libererAccidents(Accident *arbre){
+void libererAccidents(Accident *arbre){//libère en récursif l'avl ainsi que les listes chainées
     if (arbre == NULL){
         return;
     }
@@ -294,6 +300,7 @@ void libererAccidents(Accident *arbre){
 
     Vehicule *vehicule = arbre->vehicules;
     while (vehicule != NULL){
+        //libère liste chainée des victimes
         Vehicule *vehiculeSuivant = vehicule->suivant;
         Victime *victime = vehicule->victimes;
         while (victime != NULL){
@@ -301,6 +308,7 @@ void libererAccidents(Accident *arbre){
             free(victime);
             victime = victimeSuivante;
         }
+        //libère véhicule après avoir liberé toutes les victimes
         free(vehicule);
         vehicule = vehiculeSuivant;
     }
