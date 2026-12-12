@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+//Liste chainée représentant une victime dans un véhicule
 typedef struct Victime{
     int age;
     int genre;
@@ -8,21 +9,21 @@ typedef struct Victime{
     struct Victime *suivant;
 }Victime;
 
-
+//Liste chainée représentant un véhicule dans un accident
 typedef struct Vehicule{
     int vehicule_id;
     int type_trajet;
-    struct Victime *victimes;
+    struct Victime *victimes;  //tête de la liste des victimes du véhicule
     struct Vehicule *suivant;
 }Vehicule;
 
-
+//Noeud de l'AVL représentant un accident
 typedef struct Accident{
-    long long cle;
+    long long cle;              //Identifiant unique de l'accident
     int annee;
     int collision_id;
     int eq;
-    struct Vehicule *vehicules;
+    struct Vehicule *vehicules; //tête de la liste des véhicules
     struct Accident *fg;
     struct Accident *fd;
 }Accident;
